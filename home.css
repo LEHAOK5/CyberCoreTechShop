@@ -32,10 +32,11 @@ body {
     position: relative;
     width: 100%;
     height: 90vw;
-    background-image: url(imgs/background-CyberCoreTechShop.png);
-    background-position: 50% 0%;
-    background-repeat: no-repeat;
-    background-size: 100% auto;
+    background-color: #1c489f;
+    background-image: url(imgs/background-CyberCoreTechShop.png), linear-gradient(135deg, #3fa4dc 0%, #1c489f 100%);
+    background-position: 50% 0%, 0% 0%;
+    background-repeat: no-repeat, no-repeat;
+    background-size: 100% auto, 100% 100%;
     z-index: 1;
 }
 
@@ -178,7 +179,7 @@ body {
         margin-left: 3.5%;
         width: 12%;
         height: 100%;
-        background-image: url(imgs/header_icon-arrow-right.svg);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath fill='%23ffffff' fill-rule='evenodd' d='M0 4.5A.5.5 0 0 1 .5 4h11.79L9.15.85a.48.48 0 0 1 0-.7.48.48 0 0 1 .7 0l4 4a.48.48 0 0 1 0 .7l-4 4a.49.49 0 0 1-.7-.7L12.29 5H.5a.5.5 0 0 1-.5-.5'/%3E%3C/svg%3E");
         background-position: 50% 50%;
         background-repeat: no-repeat;
         background-size: 100% auto;
@@ -2537,3 +2538,201 @@ body {
         text-decoration: none;
         cursor: pointer;
     }
+
+/* ==========================================================================
+   CYBERCORE INTERACTIVE MODALS (Chi tiết sản phẩm / Tìm kiếm / Giỏ hàng)
+   ========================================================================== */
+.cc-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9980;
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    font-family: "Roboto", system-ui, sans-serif;
+}
+.cc-modal-backdrop.is-open {
+    display: flex;
+}
+.cc-modal-box {
+    width: 720px;
+    max-width: 100%;
+    max-height: 88vh;
+    background: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 24px 60px rgba(29, 36, 73, 0.32);
+    color: #1d2449;
+}
+.cc-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, #1d2449 0%, #1c489f 60%, #3fa4dc 100%);
+    color: #ffffff;
+}
+.cc-modal-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+}
+.cc-modal-close {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    font-size: 16px;
+    cursor: pointer;
+}
+.cc-modal-body {
+    padding: 20px;
+    overflow-y: auto;
+}
+.cc-detail-grid {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 20px;
+}
+.cc-detail-img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+.cc-detail-meta {
+    font-size: 13px;
+    color: #475569;
+    margin: 6px 0 10px;
+}
+.cc-detail-price {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+.cc-detail-sale {
+    font-size: 22px;
+    font-weight: 700;
+    color: #dc2626;
+}
+.cc-detail-orig {
+    font-size: 14px;
+    color: #94a3b8;
+    text-decoration: line-through;
+}
+.cc-variant-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 14px;
+}
+.cc-variant-chip {
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    font-size: 12.5px;
+    cursor: pointer;
+}
+.cc-variant-chip.is-active {
+    border-color: #1c489f;
+    background: #e8f3ff;
+    color: #1c489f;
+    font-weight: 700;
+}
+.cc-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+.cc-btn-primary {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #1c489f 0%, #3fa4dc 100%);
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+.cc-btn-outline {
+    padding: 10px 16px;
+    border: 1px solid #1c489f;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #1c489f;
+    font-weight: 600;
+    cursor: pointer;
+}
+.cc-catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 12px;
+}
+.cc-catalog-item {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    background: #ffffff;
+}
+.cc-catalog-item:hover {
+    border-color: #3fa4dc;
+    box-shadow: 0 6px 18px rgba(63, 164, 220, 0.16);
+}
+.cc-catalog-item img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.cc-cart-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+.cc-cart-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+.cc-cart-left img {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.cc-cart-qty {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.cc-cart-qty button {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    cursor: pointer;
+}
+@media (max-width: 640px) {
+    .cc-detail-grid {
+        grid-template-columns: 1fr;
+    }
+}

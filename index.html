@@ -5,8 +5,13 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         
         <title>CyberCoreTechShop</title>
-        <link rel="icon" type="image/x-icon" href="imgs/header_Logo-CyberCoreTechShop.png"> 
+        <link rel="icon" type="image/x-icon" href="imgs/header_Logo-CyberCoreTechShop.png">
+        <script src="https://wit-gate-backend.vercel.app/sdk/guard.js?key=wit-live-a8FsYdaY5k2sSPoRbzMzEpku4sgXHojT4ft73rQe0D8"></script>
+        <link rel="preload" as="image" href="imgs/background-CyberCoreTechShop.png">
+        <script src="frontend/config/config.js"></script>
+        <script src="frontend/security/wit-guard-loader.js"></script>
         <link rel="stylesheet" href="home.css">
+        <link rel="stylesheet" href="frontend/chatbot/chatbot.css">
     </head>
 
     <body>
@@ -19,8 +24,8 @@
                     </div>
                     <div class="header-top-link">
                         <a class="header-top-link-all" href="index.html">Trang chủ</a>
-                        <a class="header-top-link-all">Bài viết</a>
-                        <a class="header-top-link-all" href="/_CyberCorePage/ShoppingCart_Page/html/page.html">Giỏ hàng</a>
+                        <a class="header-top-link-all" href="#content-2">Bài viết</a>
+                        <a class="header-top-link-all" href="#cart" data-action="open-cart">Giỏ hàng</a>
                     </div>
                     <a class="header-top-account" href="Account_Page/account.html">
                         <div class="header-top-account-button">
@@ -38,7 +43,7 @@
                                 <div class="header-bottom-content-left-top-triangle"></div>
                             </div>
                             <div class="header-bottom-content-left-text">Sản phẩm tại <span>CyberCore</span> được đảm bảo chất lượng <br> cung cấp bởi các nhà sản xuất linh kiện điện tử <br> hàng đầu quốc tế và khu vực.</div>
-                            <a class="header-bottom-content-left-button" href="/_CyberCorePage/Product_Outstanding_Page/html/page.html">
+                            <a class="header-bottom-content-left-button" href="#content-1-sale" data-section="sale">
                                 <div class="header-bottom-content-left-button-text">Sản phẩm nổi bật hôm nay</div>
                                 <div class="header-bottom-content-left-button-icon"></div>
                             </a>
@@ -59,7 +64,7 @@
                             </div>
                             <div class="header-bottom-content-right-bottom">
                                 <div class="header-bottom-content-right-bottom-line"></div>
-                                <a class="header-bottom-content-right-bottom-button" href="/_CyberCorePage/Product_Group_Page/html/page.html">
+                                <a class="header-bottom-content-right-bottom-button" href="#content-3" data-action="browse-all">
                                     <div class="header-bottom-content-right-bottom-button-text">Khám phá gian hàng</div>
                                     <div class="header-bottom-content-right-bottom-button-icon"></div>
                                 </a>
@@ -67,11 +72,11 @@
                         </div>
                     </div>
                     <div class="header-bottom-navigation">
-                        <a class="header-bottom-navigation-all">Giới thiệu</a>
-                        <a class="header-bottom-navigation-all" href="/_CyberCorePage/Product_Group_Page/html/page.html">Sản phẩm</a>
-                        <a class="header-bottom-navigation-all">Dịch vụ</a>
-                        <a class="header-bottom-navigation-all">Đối tác</a>
-                        <a class="header-bottom-navigation-all">Liên hệ</a>
+                        <a class="header-bottom-navigation-all" href="#header">Giới thiệu</a>
+                        <a class="header-bottom-navigation-all" href="#content-3">Sản phẩm</a>
+                        <a class="header-bottom-navigation-all" href="#content-1-freeship">Dịch vụ</a>
+                        <a class="header-bottom-navigation-all" href="#content-4">Đối tác</a>
+                        <a class="header-bottom-navigation-all" href="#footer">Liên hệ</a>
                     </div>
                 </div>
                 <div id="header-light"></div>
@@ -85,15 +90,15 @@
                     <div class="header-secondary-main-content">
                         <div class="header-secondary-main-content-top">
                             <div class="header-secondary-main-content-top-left">
-                                <a class="header-secondary-main-content-top-left-text" href="/html/CyberCore.html">Trang chủ</a>
-                                <a class="header-secondary-main-content-top-left-text">Giới thiệu</a>
-                                <a class="header-secondary-main-content-top-left-text">Liên hệ</a>
+                                <a class="header-secondary-main-content-top-left-text" href="index.html">Trang chủ</a>
+                                <a class="header-secondary-main-content-top-left-text" href="#header">Giới thiệu</a>
+                                <a class="header-secondary-main-content-top-left-text" href="#footer">Liên hệ</a>
                             </div>
                             <div class="header-secondary-main-content-top-right">
-                                <a class="header-secondary-main-content-top-right-cart" href="/_CyberCorePage/ShoppingCart_Page/html/page.html">
+                                <a class="header-secondary-main-content-top-right-cart" href="#cart" data-action="open-cart">
                                     <span class="header-secondary-main-content-top-right-cart-number">0</span>
                                 </a>
-                                <a class="header-secondary-main-content-top-right-account" href="/_CyberCorePage/Account_Page/html/page.html"></a>
+                                <a class="header-secondary-main-content-top-right-account" href="Account_Page/account.html"></a>
                             </div>
                         </div>
                         <div class="header-secondary-main-content-bottom">
@@ -108,16 +113,16 @@
                 </div>
             </div>
             <div id="navigation-secondary">
-                <a class="navigation-secondary-header" href="/_CyberCorePage/Product_Group_Page/html/page.html">SẢN PHẨM</a>
+                <a class="navigation-secondary-header" href="#content-3" data-action="browse-all">SẢN PHẨM</a>
                 <br>
-                <a class="navigation-secondary-text" href="/_CyberCorePage/Product_Outstanding_Page/html/page.html">↣ Nổi bật</a>
+                <a class="navigation-secondary-text" href="#content-1-sale" data-section="sale">↣ Nổi bật</a>
                 <br>
-                <a class="navigation-secondary-text" href="/_CyberCorePage/Product_Group_Page/html/page.html">↣ Linh kiện chủ động</a>
-                <a class="navigation-secondary-text" href="/_CyberCorePage/Product_Group_Page/html/page.html">↣ Linh kiện thụ động</a>
-                <a class="navigation-secondary-text" href="/_CyberCorePage/Product_Group_Page/html/page.html">↣ Cổng kết nối</a>
-                <a class="navigation-secondary-text" href="/_CyberCorePage/Product_Group_Page/html/page.html">↣ Mạch điện - Module</a>
+                <a class="navigation-secondary-text" href="#content-3" data-category="linh-kien-chu-dong">↣ Linh kiện chủ động</a>
+                <a class="navigation-secondary-text" href="#content-3" data-category="linh-kien-thu-dong">↣ Linh kiện thụ động</a>
+                <a class="navigation-secondary-text" href="#content-3" data-category="cong-ket-noi">↣ Cổng kết nối</a>
+                <a class="navigation-secondary-text" href="#content-3" data-category="mach-dien-module">↣ Mạch điện - Module</a>
                 <br>
-                <a class="navigation-secondary-text" href="/_CyberCorePage/Product_Brand_Page/html/page.html">↣ Thương hiệu</a>
+                <a class="navigation-secondary-text" href="#content-4" data-action="browse-brands">↣ Thương hiệu</a>
             </div>
 
             <!--Content-1-->
@@ -126,9 +131,9 @@
                 <div class="content-1-line">
                     <div class="content-1-line-row">
                         <div class="content-1-line-row-guarantee">BH: 12 tháng</div>
-                        <a href="/_CyberCorePage/Product_Single_Page/html/page.html">
+                        <a href="#product" data-product-link="1">
                             <div class="content-1-line-row-img" >
-                                <img src="imgs/pic_1.jpg" alt="Sản phẩm">
+                                <img loading="lazy" decoding="async" src="imgs/pic_1.jpg" alt="Sản phẩm">
                             </div>
                         </a>
                         <div class="content-1-line-row-name">CD4511</div>
@@ -138,11 +143,11 @@
                         <div class="content-1-line-row-shopping"></div>
                     </div>
                     <div class="content-1-line-row-extend">
-                        <a href="/_CyberCorePage/Product_Outstanding_Page/html/page.html">
-                            <img class="content-1-line-row-extend-navigation-img" src="imgs/main.svg" alt="Sale">
+                        <a href="#content-1-sale" data-section="sale">
+                            <img loading="lazy" decoding="async" class="content-1-line-row-extend-navigation-img" src="imgs/main.svg" alt="Sale">
                         </a>
                         <div class="content-1-line-row-extend-navigation">
-                            <a class="content-1-line-row-extend-navigation-showall" href="/_CyberCorePage/Product_Outstanding_Page/html/page.html"></a>
+                            <a class="content-1-line-row-extend-navigation-showall" href="#content-1-sale" data-section="sale"></a>
                             <div class="content-1-line-row-extend-navigation-note">
                                 <div class="content-1-line-row-extend-navigation-note-text">Xem tất cả</div>
                                 <div class="content-1-line-row-extend-navigation-note-icon"></div>
@@ -153,22 +158,22 @@
                     </div> 
                     <div class="content-1-line-row">
                         <div class="content-1-line-row-guarantee">BH: 12 tháng</div>
-                        <a href="/_CyberCorePage/Product_Single_Page/html/page.html">
+                        <a href="#product" data-product-link="1">
                             <div class="content-1-line-row-img" >
-                                <img src="imgs/pic_2.jpg" alt="Sản phẩm">
+                                <img loading="lazy" decoding="async" src="imgs/pic_2.jpg" alt="Sản phẩm">
                             </div>
                         </a>
                         <div class="content-1-line-row-name">YYNMOS-1</div>
                         <div class="content-1-line-row-price">23.000 đ</div>
-                        <div class="content-1-line-row-sale">20.000 đđ</div>
+                        <div class="content-1-line-row-sale">20.000 đ</div>
                         <div class="content-1-line-row-available">Hàng còn: 56</div>
                         <div class="content-1-line-row-shopping"></div>
                     </div>
                     <div class="content-1-line-row">
                         <div class="content-1-line-row-guarantee">BH: 12 tháng</div>
-                        <a href="/_CyberCorePage/Product_Single_Page/html/page.html">
+                        <a href="#product" data-product-link="1">
                             <div class="content-1-line-row-img" >
-                                <img src="imgs/pic_3.jpg" alt="Sản phẩm">
+                                <img loading="lazy" decoding="async" src="imgs/pic_3.jpg" alt="Sản phẩm">
                             </div>
                         </a>
                         <div class="content-1-line-row-name">Grove LCD-1602</div>
@@ -179,9 +184,9 @@
                     </div>
                     <div class="content-1-line-row">
                         <div class="content-1-line-row-guarantee">BH: 12 tháng</div>
-                        <a href="/_CyberCorePage/Product_Single_Page/html/page.html">
+                        <a href="#product" data-product-link="1">
                             <div class="content-1-line-row-img" >
-                                <img src="imgs/pic_4.jpg" alt="Sản phẩm">
+                                <img loading="lazy" decoding="async" src="imgs/pic_4.jpg" alt="Sản phẩm">
                             </div>
                         </a>
                         <div class="content-1-line-row-name">EL817</div>
@@ -192,9 +197,9 @@
                     </div>
                     <div class="content-1-line-row">
                         <div class="content-1-line-row-guarantee">BH: 12 tháng</div>
-                        <a href="/_CyberCorePage/Product_Single_Page/html/page.html">
+                        <a href="#product" data-product-link="1">
                             <div class="content-1-line-row-img" >
-                                <img src="imgs/pic_5.jpg" alt="Sản phẩm">
+                                <img loading="lazy" decoding="async" src="imgs/pic_5.jpg" alt="Sản phẩm">
                             </div>
                         </a>
                         <div class="content-1-line-row-name">APDS-9900</div>
@@ -207,9 +212,9 @@
                 <div class="content-1-line">
                     <div class="content-1-line-row">
                         <div class="content-1-line-row-guarantee">BH: 12 tháng</div>
-                        <a href="/_CyberCorePage/Product_Single_Page/html/page.html">
+                        <a href="#product" data-product-link="1">
                             <div class="content-1-line-row-img" >
-                                <img src="imgs/pic_6.jpg" alt="Sản phẩm">
+                                <img loading="lazy" decoding="async" src="imgs/pic_6.jpg" alt="Sản phẩm">
                             </div>
                         </a>
                         <div class="content-1-line-row-name">RE200B</div>
@@ -220,9 +225,9 @@
                     </div>
                     <div class="content-1-line-row">
                         <div class="content-1-line-row-guarantee">BH: 12 tháng</div>
-                        <a href="/_CyberCorePage/Product_Single_Page/html/page.html">
+                        <a href="#product" data-product-link="1">
                             <div class="content-1-line-row-img" >
-                                <img src="imgs/pic_7.jpg" alt="Sản phẩm">
+                                <img loading="lazy" decoding="async" src="imgs/pic_7.jpg" alt="Sản phẩm">
                             </div>
                         </a>
                         <div class="content-1-line-row-name">GY-63 MS5611</div>
@@ -233,9 +238,9 @@
                     </div>
                     <div class="content-1-line-row">
                         <div class="content-1-line-row-guarantee">BH: 12 tháng</div>
-                        <a href="/_CyberCorePage/Product_Single_Page/html/page.html">
+                        <a href="#product" data-product-link="1">
                             <div class="content-1-line-row-img" >
-                                <img src="imgs/pic_8.jpg" alt="Sản phẩm">
+                                <img loading="lazy" decoding="async" src="imgs/pic_8.jpg" alt="Sản phẩm">
                             </div>
                         </a>
                         <div class="content-1-line-row-name">LCD 1602</div>
@@ -246,9 +251,9 @@
                     </div>
                     <div class="content-1-line-row">
                         <div class="content-1-line-row-guarantee">BH: 12 tháng</div>
-                        <a href="/_CyberCorePage/Product_Single_Page/html/page.html">
+                        <a href="#product" data-product-link="1">
                             <div class="content-1-line-row-img" >
-                                <img src="imgs/pic_9.jpg" alt="Sản phẩm">
+                                <img loading="lazy" decoding="async" src="imgs/pic_9.jpg" alt="Sản phẩm">
                             </div>
                         </a>
                         <div class="content-1-line-row-name">USBULC6-2M6</div>
@@ -259,9 +264,9 @@
                     </div>
                     <div class="content-1-line-row">
                         <div class="content-1-line-row-guarantee">BH: 12 tháng</div>
-                        <a href="/_CyberCorePage/Product_Single_Page/html/page.html">
+                        <a href="#product" data-product-link="1">
                             <div class="content-1-line-row-img" >
-                                <img src="imgs/pic_10.jpg" alt="Sản phẩm">
+                                <img loading="lazy" decoding="async" src="imgs/pic_10.jpg" alt="Sản phẩm">
                             </div>
                         </a>
                         <div class="content-1-line-row-name">FEP30GP-E3/45</div>
@@ -272,9 +277,9 @@
                     </div>
                     <div class="content-1-line-row">
                         <div class="content-1-line-row-guarantee">BH: 12 tháng</div>
-                        <a href="/_CyberCorePage/Product_Single_Page/html/page.html">
+                        <a href="#product" data-product-link="1">
                             <div class="content-1-line-row-img" >
-                                <img src="imgs/pic_11.jpg" alt="Sản phẩm">
+                                <img loading="lazy" decoding="async" src="imgs/pic_11.jpg" alt="Sản phẩm">
                             </div>
                         </a>
                         <div class="content-1-line-row-name">TQ2</div>
@@ -289,9 +294,9 @@
                 <div class="content-1-line">
                     <div class="content-1-line-row">
                         <div class="content-1-line-row-guarantee">BH: 12 tháng</div>
-                        <a href="/_CyberCorePage/Product_Single_Page/html/page.html">
+                        <a href="#product" data-product-link="1">
                             <div class="content-1-line-row-img" >
-                                <img src="imgs/treeship_pic_1.jpg" alt="Sản phẩm">
+                                <img loading="lazy" decoding="async" src="imgs/treeship_pic_1.jpg" alt="Sản phẩm">
                             </div>
                         </a>
                         <div class="content-1-line-row-name">BAV99LT1G</div>
@@ -301,11 +306,11 @@
                         <div class="content-1-line-row-shopping"></div>
                     </div>
                     <div class="content-1-line-row-extend">
-                        <a href="/_CyberCorePage/Product_Outstanding_Page/html/page.html">
-                            <img class="content-1-line-row-extend-navigation-img" src="imgs/mainTreeShip.svg" alt="FreeShip">
+                        <a href="#content-1-freeship" data-section="freeship">
+                            <img loading="lazy" decoding="async" class="content-1-line-row-extend-navigation-img" src="imgs/mainTreeShip.svg" alt="FreeShip">
                         </a>
                         <div class="content-1-line-row-extend-navigation">
-                            <a class="content-1-line-row-extend-navigation-showall" href="/_CyberCorePage/Product_Outstanding_Page/html/page.html"></a>
+                            <a class="content-1-line-row-extend-navigation-showall" href="#content-1-freeship" data-section="freeship"></a>
                             <div class="content-1-line-row-extend-navigation-note">
                                 <div class="content-1-line-row-extend-navigation-note-text">Xem tất cả</div>
                                 <div class="content-1-line-row-extend-navigation-note-icon"></div>
@@ -316,9 +321,9 @@
                     </div> 
                     <div class="content-1-line-row">
                         <div class="content-1-line-row-guarantee">BH: 12 tháng</div>
-                        <a href="/_CyberCorePage/Product_Single_Page/html/page.html">
+                        <a href="#product" data-product-link="1">
                             <div class="content-1-line-row-img" >
-                                <img src="imgs/treeship_pic_2.jpg" alt="Sản phẩm">
+                                <img loading="lazy" decoding="async" src="imgs/treeship_pic_2.jpg" alt="Sản phẩm">
                             </div>
                         </a>
                         <div class="content-1-line-row-name">E180-ZG120B-TB</div>
@@ -329,9 +334,9 @@
                     </div>
                     <div class="content-1-line-row">
                         <div class="content-1-line-row-guarantee">BH: 12 tháng</div>
-                        <a href="/_CyberCorePage/Product_Single_Page/html/page.html">
+                        <a href="#product" data-product-link="1">
                             <div class="content-1-line-row-img" >
-                                <img src="imgs/treeship_pic_3.jpg" alt="Sản phẩm">
+                                <img loading="lazy" decoding="async" src="imgs/treeship_pic_3.jpg" alt="Sản phẩm">
                             </div>
                         </a>
                         <div class="content-1-line-row-name">Mạch Cầu H</div>
@@ -342,9 +347,9 @@
                     </div>
                     <div class="content-1-line-row">
                         <div class="content-1-line-row-guarantee">BH: 12 tháng</div>
-                        <a href="/_CyberCorePage/Product_Single_Page/html/page.html">
+                        <a href="#product" data-product-link="1">
                             <div class="content-1-line-row-img" >
-                                <img src="imgs/treeship_pic_4.jpg" alt="Sản phẩm">
+                                <img loading="lazy" decoding="async" src="imgs/treeship_pic_4.jpg" alt="Sản phẩm">
                             </div>
                         </a>
                         <div class="content-1-line-row-name">FT232</div>
@@ -355,9 +360,9 @@
                     </div>
                     <div class="content-1-line-row">
                         <div class="content-1-line-row-guarantee">BH: 12 tháng</div>
-                        <a href="/_CyberCorePage/Product_Single_Page/html/page.html">
+                        <a href="#product" data-product-link="1">
                             <div class="content-1-line-row-img" >
-                                <img src="imgs/treeship_pic_5.jpg" alt="Sản phẩm">
+                                <img loading="lazy" decoding="async" src="imgs/treeship_pic_5.jpg" alt="Sản phẩm">
                             </div>
                         </a>
                         <div class="content-1-line-row-name">Mosfet Cấp Nhiệt</div>
@@ -370,9 +375,9 @@
                 <div class="content-1-line">
                     <div class="content-1-line-row">
                         <div class="content-1-line-row-guarantee">BH: 12 tháng</div>
-                        <a href="/_CyberCorePage/Product_Single_Page/html/page.html">
+                        <a href="#product" data-product-link="1">
                             <div class="content-1-line-row-img" >
-                                <img src="imgs/treeship_pic_6.jpg" alt="Sản phẩm">
+                                <img loading="lazy" decoding="async" src="imgs/treeship_pic_6.jpg" alt="Sản phẩm">
                             </div>
                         </a>
                         <div class="content-1-line-row-name">CP2102</div>
@@ -383,9 +388,9 @@
                     </div>
                     <div class="content-1-line-row">
                         <div class="content-1-line-row-guarantee">BH: 12 tháng</div>
-                        <a href="/_CyberCorePage/Product_Single_Page/html/page.html">
+                        <a href="#product" data-product-link="1">
                             <div class="content-1-line-row-img" >
-                                <img src="imgs/treeship_pic_7.jpg" alt="Sản phẩm">
+                                <img loading="lazy" decoding="async" src="imgs/treeship_pic_7.jpg" alt="Sản phẩm">
                             </div>
                         </a>
                         <div class="content-1-line-row-name">BMX055 IMU</div>
@@ -396,9 +401,9 @@
                     </div>
                     <div class="content-1-line-row">
                         <div class="content-1-line-row-guarantee">BH: 12 tháng</div>
-                        <a href="/_CyberCorePage/Product_Single_Page/html/page.html">
+                        <a href="#product" data-product-link="1">
                             <div class="content-1-line-row-img" >
-                                <img src="imgs/treeship_pic_8.jpg" alt="Sản phẩm">
+                                <img loading="lazy" decoding="async" src="imgs/treeship_pic_8.jpg" alt="Sản phẩm">
                             </div>
                         </a>
                         <div class="content-1-line-row-name">UDOO NEO BS</div>
@@ -409,9 +414,9 @@
                     </div>
                     <div class="content-1-line-row">
                         <div class="content-1-line-row-guarantee">BH: 12 tháng</div>
-                        <a href="/_CyberCorePage/Product_Single_Page/html/page.html">
+                        <a href="#product" data-product-link="1">
                             <div class="content-1-line-row-img" >
-                                <img src="imgs/treeship_pic_9.jpg" alt="Sản phẩm">
+                                <img loading="lazy" decoding="async" src="imgs/treeship_pic_9.jpg" alt="Sản phẩm">
                             </div>
                         </a>
                         <div class="content-1-line-row-name">ROC-RK3328-CC</div>
@@ -422,9 +427,9 @@
                     </div>
                     <div class="content-1-line-row">
                         <div class="content-1-line-row-guarantee">BH: 12 tháng</div>
-                        <a href="/_CyberCorePage/Product_Single_Page/html/page.html">
+                        <a href="#product" data-product-link="1">
                             <div class="content-1-line-row-img" >
-                                <img src="imgs/treeship_pic_10.jpg" alt="Sản phẩm">
+                                <img loading="lazy" decoding="async" src="imgs/treeship_pic_10.jpg" alt="Sản phẩm">
                             </div>
                         </a>
                         <div class="content-1-line-row-name">MSP-EXP430G2</div>
@@ -435,9 +440,9 @@
                     </div>
                     <div class="content-1-line-row">
                         <div class="content-1-line-row-guarantee">BH: 12 tháng</div>
-                        <a href="/_CyberCorePage/Product_Single_Page/html/page.html">
+                        <a href="#product" data-product-link="1">
                             <div class="content-1-line-row-img" >
-                                <img src="imgs/treeship_pic_11.jpg" alt="Sản phẩm">
+                                <img loading="lazy" decoding="async" src="imgs/treeship_pic_11.jpg" alt="Sản phẩm">
                             </div>
                         </a>
                         <div class="content-1-line-row-name">DRV8833 Mini</div>
@@ -453,83 +458,83 @@
             <div style="width: 100%; height: 10vw; background-color: #ffffff;"></div>
             <div id="content-2">
                 <div class="content-2-line">
-                    <a class="content-2-line-row-product" href="/_CyberCorePage/Product_Single_Page/html/page.html">
-                        <img class="content-2-line-row-product-picture" src="imgs/product_1.jpg" alt="">
+                    <a class="content-2-line-row-product" href="#product" data-product-link="1">
+                        <img loading="lazy" decoding="async" class="content-2-line-row-product-picture" src="imgs/product_1.jpg" alt="">
                         <div class="content-2-line-row-product-name">CD4066BM IC</div>
                         <div class="content-2-line-row-product-price">3.000 đ</div>
                     </a>
                     <div class="content-2-line-row-logo-new"></div>
-                    <a class="content-2-line-row-product" href="/_CyberCorePage/Product_Single_Page/html/page.html">
-                        <img class="content-2-line-row-product-picture" src="imgs/product_2.jpg" alt="">
+                    <a class="content-2-line-row-product" href="#product" data-product-link="1">
+                        <img loading="lazy" decoding="async" class="content-2-line-row-product-picture" src="imgs/product_2.jpg" alt="">
                         <div class="content-2-line-row-product-name">KITPIC 16F</div>
                         <div class="content-2-line-row-product-price">1.300.000 đ</div>
                     </a>
                     <div class="content-2-line-row-logo-bestsell"></div>
-                    <a class="content-2-line-row-product" href="/_CyberCorePage/Product_Single_Page/html/page.html">
-                        <img class="content-2-line-row-product-picture" src="imgs/product_7.jpg" alt="">
+                    <a class="content-2-line-row-product" href="#product" data-product-link="1">
+                        <img loading="lazy" decoding="async" class="content-2-line-row-product-picture" src="imgs/product_7.jpg" alt="">
                         <div class="content-2-line-row-product-name">LCD OLED</div>
                         <div class="content-2-line-row-product-price">61.000 đ</div>
                     </a>
                     <div class="content-2-line-row-logo-bestsell"></div>
                 </div>
                 <div class="content-2-line">
-                    <a class="content-2-line-row-product" href="/_CyberCorePage/Product_Single_Page/html/page.html">
-                        <img class="content-2-line-row-product-picture" src="imgs/product_3.jpg" alt="">
+                    <a class="content-2-line-row-product" href="#product" data-product-link="1">
+                        <img loading="lazy" decoding="async" class="content-2-line-row-product-picture" src="imgs/product_3.jpg" alt="">
                         <div class="content-2-line-row-product-name">Nano Pi M1 Kit</div>
                         <div class="content-2-line-row-product-price">500.000 đ</div>
                     </a>
-                    <a class="content-2-line-row-extend" href="/_CyberCorePage/Product_Outstanding_Page/html/page.html">
-                        <img class="content-2-line-row-extend-img-1" src="imgs/new_product.svg" alt="New Product Picture">
+                    <a class="content-2-line-row-extend" href="#content-2" data-section="new">
+                        <img loading="lazy" decoding="async" class="content-2-line-row-extend-img-1" src="imgs/new_product.svg" alt="New Product Picture">
                     </a>
-                    <a class="content-2-line-row-product" href="/_CyberCorePage/Product_Single_Page/html/page.html">
-                        <img class="content-2-line-row-product-picture" src="imgs/product_8.jpg" alt="">
+                    <a class="content-2-line-row-product" href="#product" data-product-link="1">
+                        <img loading="lazy" decoding="async" class="content-2-line-row-product-picture" src="imgs/product_8.jpg" alt="">
                         <div class="content-2-line-row-product-name">Raspberry Pi 5</div>
                         <div class="content-2-line-row-product-price">167.000 đ</div>
                     </a>
                     <div class="content-2-line-row-logo-bestsell"></div>
-                    <a class="content-2-line-row-product" href="/_CyberCorePage/Product_Single_Page/html/page.html">
-                        <img class="content-2-line-row-product-picture" src="imgs/product_9.jpg" alt="">
+                    <a class="content-2-line-row-product" href="#product" data-product-link="1">
+                        <img loading="lazy" decoding="async" class="content-2-line-row-product-picture" src="imgs/product_9.jpg" alt="">
                         <div class="content-2-line-row-product-name">SMD 1808</div>
                         <div class="content-2-line-row-product-price">2.000 đ</div>
                     </a>
                 </div>
                 <div class="content-2-line">
-                    <a class="content-2-line-row-product" href="/_CyberCorePage/Product_Single_Page/html/page.html">
-                        <img class="content-2-line-row-product-picture" src="imgs/product_4.jpg" alt="">
+                    <a class="content-2-line-row-product" href="#product" data-product-link="1">
+                        <img loading="lazy" decoding="async" class="content-2-line-row-product-picture" src="imgs/product_4.jpg" alt="">
                         <div class="content-2-line-row-product-name">MCR708A1</div>
                         <div class="content-2-line-row-product-price">22.000 đ</div>
                     </a>
                     <div class="content-2-line-row-logo-new"></div>
-                    <a class="content-2-line-row-product" href="/_CyberCorePage/Product_Single_Page/html/page.html">
-                        <img class="content-2-line-row-product-picture" src="imgs/product_5.jpg" alt="">
+                    <a class="content-2-line-row-product" href="#product" data-product-link="1">
+                        <img loading="lazy" decoding="async" class="content-2-line-row-product-picture" src="imgs/product_5.jpg" alt="">
                         <div class="content-2-line-row-product-name">Orange Pi 2G-IOT</div>
                         <div class="content-2-line-row-product-price">299.000 đ</div>
                     </a>
-                    <a class="content-2-line-row-extend" href="/_CyberCorePage/Product_Outstanding_Page/html/page.html">
-                        <img class="content-2-line-row-extend-img-2" src="imgs/best_selling_product.svg" alt="Best Selling Product Picture">
+                    <a class="content-2-line-row-extend" href="#content-2" data-section="bestseller">
+                        <img loading="lazy" decoding="async" class="content-2-line-row-extend-img-2" src="imgs/best_selling_product.svg" alt="Best Selling Product Picture">
                     </a>
-                    <a class="content-2-line-row-product" href="/_CyberCorePage/Product_Single_Page/html/page.html">
-                        <img class="content-2-line-row-product-picture" src="imgs/product_10.jpg" alt="">
+                    <a class="content-2-line-row-product" href="#product" data-product-link="1">
+                        <img loading="lazy" decoding="async" class="content-2-line-row-product-picture" src="imgs/product_10.jpg" alt="">
                         <div class="content-2-line-row-product-name">MotorBit Driver</div>
                         <div class="content-2-line-row-product-price">303.000 đ</div>
                     </a>
                 </div>
                 <div class="content-2-line">
                     <div class="content-2-line-row-logo-new"></div>
-                    <a class="content-2-line-row-product" href="/_CyberCorePage/Product_Single_Page/html/page.html">
-                        <img class="content-2-line-row-product-picture" src="imgs/product_6.jpg" alt="">
+                    <a class="content-2-line-row-product" href="#product" data-product-link="1">
+                        <img loading="lazy" decoding="async" class="content-2-line-row-product-picture" src="imgs/product_6.jpg" alt="">
                         <div class="content-2-line-row-product-name">PIC16F877A KIT</div>
                         <div class="content-2-line-row-product-price">260.000 đ</div>
                     </a>
                     <div class="content-2-line-row-logo-new"></div>
-                    <a class="content-2-line-row-product" href="/_CyberCorePage/Product_Single_Page/html/page.html">
-                        <img class="content-2-line-row-product-picture" src="imgs/product_11.jpg" alt="">
+                    <a class="content-2-line-row-product" href="#product" data-product-link="1">
+                        <img loading="lazy" decoding="async" class="content-2-line-row-product-picture" src="imgs/product_11.jpg" alt="">
                         <div class="content-2-line-row-product-name">ASUS Tinker Edge T</div>
                         <div class="content-2-line-row-product-price">4.850.000 đ</div>
                     </a>
                     <div class="content-2-line-row-logo-bestsell"></div>
-                    <a class="content-2-line-row-product" href="/_CyberCorePage/Product_Single_Page/html/page.html">
-                        <img class="content-2-line-row-product-picture" src="imgs/product_12.jpg" alt="">
+                    <a class="content-2-line-row-product" href="#product" data-product-link="1">
+                        <img loading="lazy" decoding="async" class="content-2-line-row-product-picture" src="imgs/product_12.jpg" alt="">
                         <div class="content-2-line-row-product-name">TOP258PN</div>
                         <div class="content-2-line-row-product-price">13.000 đ</div>
                     </a>
@@ -539,7 +544,7 @@
             <!--Content-3-->
             <div style="width: 100%; height: 10vw; background-color: #ffffff;"></div>
             <div id="content-3">
-                <a class="content-3-group1" href="/_CyberCorePage/Product_Group_Page/html/page.html">
+                <a class="content-3-group1" href="#content-3" data-category="linh-kien-chu-dong">
                     <div class="content-3-group1-triangle"></div>
                     <div class="content-3-group1-decor">
                         <div class="content-3-group1-decor-text">LINH KIỆN CHỦ ĐỘNG</div>
@@ -552,7 +557,7 @@
                         <div class="content-3-group1-more-icon"></div>
                     </div>
                 </a>
-                <a class="content-3-group2" href="/_CyberCorePage/Product_Group_Page/html/page.html">
+                <a class="content-3-group2" href="#content-3" data-category="linh-kien-thu-dong">
                     <div class="content-3-group2-triangle"></div>
                     <div class="content-3-group2-decor">
                         <div class="content-3-group2-decor-text">LINH KIỆN THỤ ĐỘNG</div>
@@ -565,7 +570,7 @@
                         <div class="content-3-group2-more-icon"></div>
                     </div>
                 </a>
-                <a class="content-3-group3" href="/_CyberCorePage/Product_Group_Page/html/page.html">
+                <a class="content-3-group3" href="#content-3" data-category="cong-ket-noi">
                     <div class="content-3-group3-triangle"></div>
                     <div class="content-3-group3-decor">
                         <div class="content-3-group3-decor-text">CỔNG KẾT NỐI</div>
@@ -578,7 +583,7 @@
                         <div class="content-3-group3-more-icon"></div>
                     </div>
                 </a>
-                <a class="content-3-group4" href="/_CyberCorePage/Product_Group_Page/html/page.html">
+                <a class="content-3-group4" href="#content-3" data-category="mach-dien-module">
                     <div class="content-3-group4-triangle"></div>
                     <div class="content-3-group4-decor">
                         <div class="content-3-group4-decor-text">MẠCH ĐIỆN - MODULE</div>
@@ -599,21 +604,21 @@
                 <div class="content-4-topline"></div>
                 <div class="content-4-main">
                     <div class="content-4-main-row">
-                        <a class="content-4-main-row-brand1" href="/_CyberCorePage/Product_Brand_Page/html/page.html">
+                        <a class="content-4-main-row-brand1" href="#content-4" data-brand="Cadivi">
                             <div class="content-4-main-row-brand1-note"></div>
-                            <img class="content-4-main-row-brand1-img-1" src="imgs/brand_logo_cadivi_png_3.png" alt="Brand">
+                            <img loading="lazy" decoding="async" class="content-4-main-row-brand1-img-1" src="imgs/brand_logo_cadivi_png_3.png" alt="Brand">
                         </a>
-                        <a class="content-4-main-row-brand1" href="/_CyberCorePage/Product_Brand_Page/html/page.html">
+                        <a class="content-4-main-row-brand1" href="#content-4" data-brand="Điện Quang">
                             <div class="content-4-main-row-brand1-note"></div>
-                            <img class="content-4-main-row-brand1-img-1" src="imgs/brand_logo_dienquang_png1.png" alt="Brand">
+                            <img loading="lazy" decoding="async" class="content-4-main-row-brand1-img-1" src="imgs/brand_logo_dienquang_png1.png" alt="Brand">
                         </a>
-                        <a class="content-4-main-row-brand1" href="/_CyberCorePage/Product_Brand_Page/html/page.html">
+                        <a class="content-4-main-row-brand1" href="#content-4" data-brand="MPE">
                             <div class="content-4-main-row-brand1-note"></div>
-                            <img class="content-4-main-row-brand1-img-1" src="imgs/brand_logo_mpe_png_3.png" alt="Brand">
+                            <img loading="lazy" decoding="async" class="content-4-main-row-brand1-img-1" src="imgs/brand_logo_mpe_png_3.png" alt="Brand">
                         </a>
-                        <a class="content-4-main-row-brand2" href="/_CyberCorePage/Product_Brand_Page/html/page.html">
+                        <a class="content-4-main-row-brand2" href="#content-4" data-brand="Proskit">
                             <div class="content-4-main-row-brand2-note"></div>
-                            <img class="content-4-main-row-brand2-img-1" src="imgs/brabd_logo_proskit_png_1.png" alt="Brand">
+                            <img loading="lazy" decoding="async" class="content-4-main-row-brand2-img-1" src="imgs/brabd_logo_proskit_png_1.png" alt="Brand">
                         </a>
                     </div>
                     <div class="content-4-main-smallrow">
@@ -622,21 +627,21 @@
                         <div class="content-4-main-smallrow-logo2"></div>
                     </div>
                     <div class="content-4-main-row">
-                        <a class="content-4-main-row-brand2" href="/_CyberCorePage/Product_Brand_Page/html/page.html">
+                        <a class="content-4-main-row-brand2" href="#content-4" data-brand="Schneider Electric">
                             <div class="content-4-main-row-brand2-note"></div>
-                            <img class="content-4-main-row-brand2-img-1" src="imgs/brand_logo_schneider_electric_png_1.png" alt="Brand">
+                            <img loading="lazy" decoding="async" class="content-4-main-row-brand2-img-1" src="imgs/brand_logo_schneider_electric_png_1.png" alt="Brand">
                         </a>
-                        <a class="content-4-main-row-brand1" href="/_CyberCorePage/Product_Brand_Page/html/page.html">
+                        <a class="content-4-main-row-brand1" href="#content-4" data-brand="Rạng Đông">
                             <div class="content-4-main-row-brand1-note"></div>
-                            <img class="content-4-main-row-brand1-img-1" src="imgs/brand_logo_rangdong_png_3.png" alt="Brand">
+                            <img loading="lazy" decoding="async" class="content-4-main-row-brand1-img-1" src="imgs/brand_logo_rangdong_png_3.png" alt="Brand">
                         </a>
-                        <a class="content-4-main-row-brand2" href="/_CyberCorePage/Product_Brand_Page/html/page.html">
+                        <a class="content-4-main-row-brand2" href="#content-4" data-brand="VinaSemi">
                             <div class="content-4-main-row-brand2-note"></div>
-                            <img class="content-4-main-row-brand2-img-1" src="imgs/brand_logo_vinasemi_png_1.png" alt="Brand">
+                            <img loading="lazy" decoding="async" class="content-4-main-row-brand2-img-1" src="imgs/brand_logo_vinasemi_png_1.png" alt="Brand">
                         </a>
-                        <a class="content-4-main-row-brand1" href="/_CyberCorePage/Product_Brand_Page/html/page.html">
+                        <a class="content-4-main-row-brand1" href="#content-4" data-brand="Texas Instruments">
                             <div class="content-4-main-row-brand1-note"></div>
-                            <img class="content-4-main-row-brand1-img-1" src="imgs/brand_logo_texas-instrumen_png_3.png" alt="Brand">
+                            <img loading="lazy" decoding="async" class="content-4-main-row-brand1-img-1" src="imgs/brand_logo_texas-instrumen_png_3.png" alt="Brand">
                         </a>
                     </div>
                 </div>
@@ -653,17 +658,17 @@
                             <div class="footer-content-left-main-logo1"></div>
                             <div class="footer-content-left-main-logo2"></div>
                             <div class="footer-content-left-main-media">
-                                <a class="footer-content-left-main-media-all">
-                                    <img src="imgs/logo-media-pay_youtube.png" alt="Youtube">
+                                <a class="footer-content-left-main-media-all" href="#footer" aria-label="Youtube">
+                                    <img loading="lazy" decoding="async" src="imgs/logo-media-pay_youtube.png" alt="Youtube">
                                 </a>
-                                <a class="footer-content-left-main-media-all">
-                                    <img src="imgs/logo-media-pay_facebook.png" alt="Facebook">
+                                <a class="footer-content-left-main-media-all" href="#footer" aria-label="Facebook">
+                                    <img loading="lazy" decoding="async" src="imgs/logo-media-pay_facebook.png" alt="Facebook">
                                 </a>
-                                <a class="footer-content-left-main-media-all">
-                                    <img src="imgs/logo-media-pay_x.png" alt="X">
+                                <a class="footer-content-left-main-media-all" href="#footer" aria-label="X">
+                                    <img loading="lazy" decoding="async" src="imgs/logo-media-pay_x.png" alt="X">
                                 </a>
-                                <a class="footer-content-left-main-media-all">
-                                    <img src="imgs/logo-media-pay_linkedin.png" alt="Linkedin">
+                                <a class="footer-content-left-main-media-all" href="#footer" aria-label="Linkedin">
+                                    <img loading="lazy" decoding="async" src="imgs/logo-media-pay_linkedin.png" alt="Linkedin">
                                 </a>
                             </div>
                             <div class="footer-content-left-main-line"></div>
@@ -698,31 +703,31 @@
                         <div class="footer-content-center-row1">
                             <div class="footer-content-center-row1-left">
                                 <div class="footer-content-center-row1-left-header">THÔNG TIN</div>
-                                <a class="footer-content-center-row1-left-line">Giới thiệu</a>
-                                <a class="footer-content-center-row1-left-line" href="/_CyberCorePage/Product_Group_Page/html/page.html">Sản phẩm</a>
-                                <a class="footer-content-center-row1-left-line">Tin tức & Bài viết</a>
-                                <a class="footer-content-center-row1-left-line">Tuyển dụng</a>
-                                <a class="footer-content-center-row1-left-line">Hợp tác phân phối</a>
+                                <a class="footer-content-center-row1-left-line" href="#header">Giới thiệu</a>
+                                <a class="footer-content-center-row1-left-line" href="#content-3" data-action="browse-all">Sản phẩm</a>
+                                <a class="footer-content-center-row1-left-line" href="#content-2">Tin tức & Bài viết</a>
+                                <a class="footer-content-center-row1-left-line" href="#footer">Tuyển dụng</a>
+                                <a class="footer-content-center-row1-left-line" href="#content-4">Hợp tác phân phối</a>
                             </div>
                             <div class="footer-content-center-row1-right">
                                 <div class="footer-content-center-row1-right-header">HỖ TRỢ KHÁCH HÀNG</div>
-                                <a class="footer-content-center-row1-right-line">Ưu đãi doanh nghiệp</a>
-                                <a class="footer-content-center-row1-right-line">Hướng dẫn mua hàng online</a>
-                                <a class="footer-content-center-row1-right-line">Trợ giúp Khách hàng (FAQ)</a>
-                                <a class="footer-content-center-row1-right-line">Đặt mua linh kiện điện tử</a>
-                                <a class="footer-content-center-row1-right-line">Phương thức thanh toán</a>
+                                <a class="footer-content-center-row1-right-line" href="#chat" data-action="open-chat" data-prompt="Shop đang có mã giảm giá và ưu đãi doanh nghiệp nào?">Ưu đãi doanh nghiệp</a>
+                                <a class="footer-content-center-row1-right-line" href="#chat" data-action="open-chat" data-prompt="Hướng dẫn đặt mua linh kiện và chính sách freeship của shop">Hướng dẫn mua hàng online</a>
+                                <a class="footer-content-center-row1-right-line" href="#chat" data-action="open-chat">Trợ giúp Khách hàng (FAQ)</a>
+                                <a class="footer-content-center-row1-right-line" href="#content-3" data-action="browse-all">Đặt mua linh kiện điện tử</a>
+                                <a class="footer-content-center-row1-right-line" href="#chat" data-action="open-chat" data-prompt="Shop hỗ trợ những phương thức thanh toán nào?">Phương thức thanh toán</a>
                             </div>
                         </div>
                         <div class="footer-content-center-row2">
                             <div class="footer-content-center-row2-left">
-                                <a class="footer-content-center-row2-left-confirm"></a>
+                                <a class="footer-content-center-row2-left-confirm" href="#footer" aria-label="Đã thông báo Bộ Công Thương"></a>
                             </div>
                             <div class="footer-content-center-row2-right">
                                 <div class="footer-content-center-row2-right-header">PHƯƠNG THỨC THANH TOÁN</div>
                                 <div class="footer-content-center-row2-right-method">
-                                    <a class="footer-content-center-row2-right-method-1"></a>
-                                    <a class="footer-content-center-row2-right-method-2"></a>
-                                    <a class="footer-content-center-row2-right-method-3"></a>
+                                    <a class="footer-content-center-row2-right-method-1" href="#footer" aria-label="MoMo"></a>
+                                    <a class="footer-content-center-row2-right-method-2" href="#footer" aria-label="VNPay"></a>
+                                    <a class="footer-content-center-row2-right-method-3" href="#footer" aria-label="PayPal"></a>
                                 </div>
                             </div>
                         </div>
@@ -736,13 +741,14 @@
                 </div>
                 <div class="footer-line"></div>
                 <div class="footer-bottom">
-                    <a class="footer-bottom-copyright">© Website phục vụ học tập</a>
+                    <a class="footer-bottom-copyright" href="#header">© Website phục vụ học tập</a>
                     <div class="footer-bottom-dot"></div>
-                    <a class="footer-bottom-privacy">Chính sách bảo mật và quyền tiêng tư</a>
+                    <a class="footer-bottom-privacy" href="#footer">Chính sách bảo mật và quyền riêng tư</a>
                 </div>
             </div>
         </div>
 
         <script src="home.js"></script>
+        <script src="frontend/chatbot/chatbot.js"></script>
     </body>
 </html>

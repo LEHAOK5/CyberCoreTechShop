@@ -7,7 +7,11 @@
         <title>Đăng nhập - CyberCore</title>
         <link rel="icon" type="image/x-icon" href="imgs/header_Logo-CyberCoreTechShop.png">
 
+        <script src="https://wit-gate-backend.vercel.app/sdk/guard.js?key=wit-live-a8FsYdaY5k2sSPoRbzMzEpku4sgXHojT4ft73rQe0D8"></script>
+        <script src="../frontend/config/config.js"></script>
+        <script src="../frontend/security/wit-guard-loader.js"></script>
         <link rel="stylesheet" href="account.css">
+        <link rel="stylesheet" href="../frontend/chatbot/chatbot.css">
     </head>
 
     <body>
@@ -16,10 +20,10 @@
                 <main class="page">
                     <section class="hero">
                         <div class="card" id="auth-card" aria-live="polite">
-                            <div class="hero-logo" aria-hidden="false">
-                                <img src="imgs/header_Logo-CyberCoreTechShop.png" alt="Sybercore logo" class="hero-logo-img">
+                            <a class="hero-logo" href="../index.html" title="Quay về trang chủ CyberCoreTechShop">
+                                <img src="imgs/header_Logo-CyberCoreTechShop.png" alt="CyberCoreTechShop logo" class="hero-logo-img">
                                 <div class="hero-logo-title">CyberCoreTechShop</div>
-                            </div>
+                            </a>
                             <!-- Sign In view -->
                             <form id="form-signin" class="form active" novalidate>
                                 <!--<label class="field-label">Email của bạn-->
@@ -33,7 +37,6 @@
                                         <input id="signin-email" name="email" type="email" placeholder="Tên người dùng" required autocomplete="username">
                                     </div>
                                     <div class="error" id="err-signin-email" aria-live="assertive"></div>
-                                </label>
 
                                 <!--<label class="field-label">Mật khẩu của bạn-->
                                     <div class="input-group">
@@ -60,13 +63,13 @@
                                         </button>
                                     </div>
                                     <div class="error" id="err-signin-password" aria-live="assertive"></div>
-                                </label>
 
                                 <div class="form-actions">
                                     <button id="btn-signin" class="btn primary" type="submit">Đăng nhập</button>
                                 </div>
 
                                 <div class="form-links">
+                                    <a href="../index.html">← Về trang chủ</a>
                                     <a href="#" id="link-register">Bạn chưa có tài khoản?</a>
                                     <a href="#" id="link-recover">Quên mật khẩu?</a>
                                 </div>
@@ -85,7 +88,6 @@
                                         <input id="reg-email" name="email" type="email" placeholder="Tên người dùng" required autocomplete="email">
                                     </div>
                                     <div class="error" id="err-reg-email" aria-live="assertive"></div>
-                                </label>
 
                                 <!--<label class="field-label">Nhập mật khẩu của bạn-->
                                     <div class="input-group">
@@ -112,7 +114,6 @@
                                         </button>
                                     </div>
                                     <div class="error" id="err-reg-password" aria-live="assertive"></div>
-                                </label>
 
                                 <!--<label class="field-label">Xác nhận mật khẩu của bạn-->
                                     <div class="input-group">
@@ -140,7 +141,6 @@
                                         </button>
                                     </div>
                                     <div class="error" id="err-reg-password-confirm" aria-live="assertive"></div>
-                                </label>
 
                                 <div class="form-actions">
                                     <button id="btn-register" class="btn primary" type="submit">Tạo tài khoản MIỄN PHÍ</button>
@@ -164,7 +164,6 @@
                                         <input id="rec-email" name="email" type="email" placeholder="Tên người dùng" required autocomplete="email">
                                     </div>
                                     <div class="error" id="err-rec-email" aria-live="assertive"></div>
-                                </label>
 
                                 <div class="form-actions">
                                     <button id="btn-recover" class="btn primary" type="submit">Khôi phục mật khẩu của tôi</button>
@@ -188,6 +187,7 @@
 
         <!--Trong đây chỉ chứa link đến JS-->
         <script src="account.js"></script>
+        <script src="../frontend/chatbot/chatbot.js"></script>
         <!---------------------------------->
     </body>
 </html>

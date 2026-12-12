@@ -1,0 +1,19 @@
+# Environment secrets (do not commit real database credentials or API keys)
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Dependencies & logs
+node_modules/
+backend/node_modules/
+.vercel/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+.vercel
+.env*

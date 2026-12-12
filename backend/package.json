@@ -1,0 +1,19 @@
+{
+  "name": "cybercore-techshop-backend",
+  "version": "1.0.0",
+  "description": "Backend API & WIT-Gate / Gemini / Supabase Orchestrator for CyberCoreTechShop",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:init": "node src/db/init.js",
+    "test": "node --test --test-concurrency=1 tests/*.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "pg": "^8.13.3"
+  }
+}
