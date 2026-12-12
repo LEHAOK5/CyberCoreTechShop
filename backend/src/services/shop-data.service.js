@@ -1,6 +1,6 @@
 import { getDbPool } from '../db/pool.js';
 
-const CACHE_TTL_MS = 15_000;
+const CACHE_TTL_MS = 60_000;
 const ORDER_CODE_REGEX = /\b(CC-\d{4,10}|FH-[A-Z0-9-]{4,})\b/gi;
 const FREESHIP_MIN_ORDER = 300_000;
 
@@ -8,9 +8,11 @@ let catalogCache = {
   expiresAt: 0,
   data: null,
 };
+let inFlightCatalogPromise = null;
 
 export function resetCatalogCache() {
   catalogCache = { expiresAt: 0, data: null };
+  inFlightCatalogPromise = null;
 }
 
 export function formatVnd(amount) {
@@ -73,99 +75,118 @@ export async function getCachedCatalog(pool = getDbPool()) {
     return catalogCache.data;
   }
 
-  const [catRes, prodRes, varRes, couponRes] = await Promise.all([
-    pool.query('SELECT id, slug, name, description FROM categories ORDER BY id ASC'),
-    pool.query(`
-      SELECT p.id, p.category_id, c.slug AS category_slug, c.name AS category_name,
-             p.slug, p.name, p.brand, p.price, p.sale_price, p.warranty_months,
-             p.image_url, p.is_freeship, p.is_new, p.is_bestseller, p.specs, p.description
-      FROM products p
-      JOIN categories c ON c.id = p.category_id
-      WHERE p.is_active = TRUE
-      ORDER BY p.id ASC
-    `),
-    pool.query(`
-      SELECT id, product_id, sku, variant_name, color, size, stock, price_override
-      FROM product_variants
-      ORDER BY id ASC
-    `),
-    pool.query(`
-      SELECT id, code, description, discount_type, discount_value, min_order_amount,
-             max_discount, usage_limit, used_count, expires_at
-      FROM coupons
-      WHERE is_active = TRUE
-        AND (expires_at IS NULL OR expires_at > NOW())
-        AND (usage_limit IS NULL OR used_count < usage_limit)
-      ORDER BY id ASC
-    `),
-  ]);
-
-  const variantsByProduct = new Map();
-  for (const v of varRes.rows) {
-    const list = variantsByProduct.get(v.product_id) || [];
-    list.push({
-      id: v.id,
-      sku: v.sku,
-      variantName: v.variant_name,
-      color: v.color,
-      size: v.size,
-      stock: Number(v.stock || 0),
-      priceOverride: v.price_override !== null ? Number(v.price_override) : null,
-    });
-    variantsByProduct.set(v.product_id, list);
+  if (inFlightCatalogPromise) {
+    return inFlightCatalogPromise;
   }
 
-  const products = prodRes.rows.map((p) => {
-    const variants = variantsByProduct.get(p.id) || [];
-    const totalStock = variants.reduce((sum, v) => sum + v.stock, 0);
-    return {
-      id: p.id,
-      categoryId: p.category_id,
-      categorySlug: p.category_slug,
-      categoryName: p.category_name,
-      slug: p.slug,
-      name: p.name,
-      brand: p.brand,
-      price: Number(p.price),
-      salePrice: p.sale_price !== null ? Number(p.sale_price) : null,
-      effectivePrice: p.sale_price !== null ? Number(p.sale_price) : Number(p.price),
-      warrantyMonths: Number(p.warranty_months || 12),
-      imageUrl: p.image_url,
-      isFreeship: Boolean(p.is_freeship),
-      isNew: Boolean(p.is_new),
-      isBestseller: Boolean(p.is_bestseller),
-      specs: p.specs || {},
-      description: p.description || '',
-      totalStock,
-      variants,
-    };
-  });
+  inFlightCatalogPromise = (async () => {
+    const client = await pool.connect();
+    try {
+      const catRes = await client.query(
+        'SELECT id, slug, name, description FROM categories ORDER BY id ASC',
+      );
+      const prodRes = await client.query(`
+        SELECT p.id, p.category_id, c.slug AS category_slug, c.name AS category_name,
+               p.slug, p.name, p.brand, p.price, p.sale_price, p.warranty_months,
+               p.image_url, p.is_freeship, p.is_new, p.is_bestseller, p.specs, p.description
+        FROM products p
+        JOIN categories c ON c.id = p.category_id
+        WHERE p.is_active = TRUE
+        ORDER BY p.id ASC
+      `);
+      const varRes = await client.query(`
+        SELECT id, product_id, sku, variant_name, color, size, stock, price_override
+        FROM product_variants
+        ORDER BY id ASC
+      `);
+      const couponRes = await client.query(`
+        SELECT id, code, description, discount_type, discount_value, min_order_amount,
+               max_discount, usage_limit, used_count, expires_at
+        FROM coupons
+        WHERE is_active = TRUE
+          AND (expires_at IS NULL OR expires_at > NOW())
+          AND (usage_limit IS NULL OR used_count < usage_limit)
+        ORDER BY id ASC
+      `);
 
-  const coupons = couponRes.rows.map((c) => ({
-    id: c.id,
-    code: c.code,
-    description: c.description,
-    discountType: c.discount_type,
-    discountValue: Number(c.discount_value),
-    minOrderAmount: Number(c.min_order_amount || 0),
-    maxDiscount: c.max_discount !== null ? Number(c.max_discount) : null,
-    remainingUses: c.usage_limit !== null ? Number(c.usage_limit) - Number(c.used_count) : null,
-    expiresAt: c.expires_at,
-  }));
+      const variantsByProduct = new Map();
+      for (const v of varRes.rows) {
+        const list = variantsByProduct.get(v.product_id) || [];
+        list.push({
+          id: v.id,
+          sku: v.sku,
+          variantName: v.variant_name,
+          color: v.color,
+          size: v.size,
+          stock: Number(v.stock || 0),
+          priceOverride: v.price_override !== null ? Number(v.price_override) : null,
+        });
+        variantsByProduct.set(v.product_id, list);
+      }
 
-  const data = {
-    categories: catRes.rows,
-    products,
-    coupons,
-    freeshipMinOrder: FREESHIP_MIN_ORDER,
-  };
+      const products = prodRes.rows.map((p) => {
+        const variants = variantsByProduct.get(p.id) || [];
+        const totalStock = variants.reduce((sum, v) => sum + v.stock, 0);
+        return {
+          id: p.id,
+          categoryId: p.category_id,
+          categorySlug: p.category_slug,
+          categoryName: p.category_name,
+          slug: p.slug,
+          name: p.name,
+          brand: p.brand,
+          price: Number(p.price),
+          salePrice: p.sale_price !== null ? Number(p.sale_price) : null,
+          effectivePrice: p.sale_price !== null ? Number(p.sale_price) : Number(p.price),
+          warrantyMonths: Number(p.warranty_months || 12),
+          imageUrl: p.image_url,
+          isFreeship: Boolean(p.is_freeship),
+          isNew: Boolean(p.is_new),
+          isBestseller: Boolean(p.is_bestseller),
+          specs: p.specs || {},
+          description: p.description || '',
+          totalStock,
+          variants,
+        };
+      });
 
-  catalogCache = {
-    expiresAt: now + CACHE_TTL_MS,
-    data,
-  };
+      const coupons = couponRes.rows.map((c) => ({
+        id: c.id,
+        code: c.code,
+        description: c.description,
+        discountType: c.discount_type,
+        discountValue: Number(c.discount_value),
+        minOrderAmount: Number(c.min_order_amount || 0),
+        maxDiscount: c.max_discount !== null ? Number(c.max_discount) : null,
+        remainingUses: c.usage_limit !== null ? Number(c.usage_limit) - Number(c.used_count) : null,
+        expiresAt: c.expires_at,
+      }));
 
-  return data;
+      const data = {
+        categories: catRes.rows,
+        products,
+        coupons,
+        freeshipMinOrder: FREESHIP_MIN_ORDER,
+      };
+
+      catalogCache = {
+        expiresAt: Date.now() + CACHE_TTL_MS,
+        data,
+      };
+
+      return data;
+    } catch (error) {
+      if (catalogCache.data) {
+        return catalogCache.data;
+      }
+      throw error;
+    } finally {
+      client.release();
+      inFlightCatalogPromise = null;
+    }
+  })();
+
+  return inFlightCatalogPromise;
 }
 
 export async function fetchSafeOrdersByCodes(orderCodes, pool = getDbPool()) {
