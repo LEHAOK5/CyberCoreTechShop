@@ -18,5 +18,5 @@ window.CYBERCORE_CONFIG = {
 
   // URL & API Key WIT-Gate
   WIT_GATE_GUARD_URL: "https://wit-gate-backend.vercel.app/sdk/guard.js",
-  WIT_GATE_API_KEY: "wit-live-ihYONtlD8w18vc1c9yUh4JuhNYctXKa8jOXTca3xR_g",
+  WIT_GATE_API_KEY: "wit-live-1mK6r_TFWJJ7PxWQJ9Jx_RhQupT7exv32Zpo4fjnw3M",
 };
